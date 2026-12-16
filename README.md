@@ -1,14 +1,20 @@
 # DublajTR
 
-Android prototype for capturing eligible app playback audio for a future Turkish live-dubbing pipeline.
+Android alpha that captures eligible playback audio and runs English speech recognition, language identification, Turkish translation, and Turkish text-to-speech.
 
-## Alpha 0.1.0
-- Kotlin Android app, minSdk 29.
-- Explicit Android MediaProjection consent flow.
-- Foreground media-projection service using AudioPlaybackCapture.
-- Captures eligible media/game playback audio for pipeline validation.
-
-Not yet implemented: speech-to-text, automatic language detection, translation, Turkish text-to-speech, original-audio ducking, and end-to-end app compatibility. Android only permits capture when the source app allows playback capture; protected/excluded audio cannot be captured.
+## Alpha 0.2.0
+- Android MediaProjection consent and foreground service.
+- Offline English speech recognition with the Vosk small English model.
+- ML Kit language identification and on-device translation to Turkish (translation model downloads on first use).
+- Android TextToSpeech reads translated phrases in Turkish.
+- Minimum Android 10 (API 29).
 
 ## Build
-GitHub Actions builds a debug APK on pushes to main and manual workflow dispatch. Download the DublajTR-Alpha-debug artifact from the Actions run.
+GitHub Actions downloads the Vosk English model during CI, builds a debug APK, and publishes the installable APK artifact.
+
+## Known limits
+- Speech recognition model bundled in this build is English-only. Other source languages are not yet reliably recognized.
+- Android only exposes playback capture for apps that allow it; protected/excluded streams cannot be captured.
+- Translation models require an initial download.
+- Original app audio is not automatically muted; translated speech may overlap it.
+- This is an alpha prototype; device-level playback, latency, and battery testing is still required.
