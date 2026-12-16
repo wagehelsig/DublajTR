@@ -170,7 +170,7 @@ class AudioCaptureService : Service(), TextToSpeech.OnInitListener {
                     .addOnSuccessListener {
                         translator.translate(text).addOnSuccessListener { translated ->
                             if (translated.isNotBlank() && ttsReady) {
-                                tts?.speak(translated, TextToSpeech.QUEUE_ADD, null, "dublaj-" + System.currentTimeMillis())
+                                tts?.speak(translated, TextToSpeech.QUEUE_FLUSH, null, "dublaj-" + System.currentTimeMillis())
                             }
                         }.addOnFailureListener { Log.e("DublajTR", "Translation failed", it) }
                     }.addOnFailureListener { Log.e("DublajTR", "Translation model download failed", it) }
